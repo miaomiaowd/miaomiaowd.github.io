@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>初中数学 · 林嘉潼数学题库</title>
+<meta name="description" content="林嘉潼整理的初中数学题目：代数变形、二次函数、平面几何与数论入门，附完整解析。">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="junior">
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html">
+      <span class="brand-name">林嘉潼</span>
+      <span class="brand-sub">Math Problem Archive</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">首页</a>
+      <a href="junior.html">初中</a>
+      <a href="senior.html">高中</a>
+      <a href="college.html">大学</a>
+      <a href="index.html#about">关于</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-head">
+    <div class="container">
+      <span class="eyebrow">Level Ⅰ · Junior High</span>
+      <h1 class="page-title" id="page-title">初中数学</h1>
+      <p class="page-desc" id="page-desc"></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="chips" id="chips"></div>
+
+      <div class="list-meta" id="list-meta">
+        <span>共 <span id="count">0</span> 题</span>
+        <span class="meta-tools">
+          <span class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16" y1="16" x2="21" y2="21"></line></svg>
+            <input id="search-input" type="search" placeholder="搜索题目、知识点…" autocomplete="off">
+          </span>
+          <button class="linkish" id="expand-all" type="button">全部展开</button>
+        </span>
+      </div>
+
+      <div class="prob-list" id="prob-list"></div>
+      <div class="empty" id="empty-hint" hidden>没有匹配的题目，换个关键词试试。</div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>© <span id="year">2026</span> 林嘉潼 · 数学题库</span>
+    <span class="footer-dots">
+      <a href="junior.html">初中题</a>
+      <a href="senior.html">高中题</a>
+      <a href="college.html">大学题</a>
+    </span>
+  </div>
+</footer>
+
+<script src="assets/js/problems.js"></script>
+<script src="assets/js/app.js"></script>
+<script>var y=document.getElementById('year');if(y)y.textContent=new Date().getFullYear();</script>
+</body>
+</html>

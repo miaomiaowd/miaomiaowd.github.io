@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>林嘉潼 · 数学题库</title>
+<meta name="description" content="林嘉潼的个人数学题库：初中、高中、大学数学原创题目与完整解析。">
+<meta name="author" content="林嘉潼">
+<meta property="og:title" content="林嘉潼 · 数学题库">
+<meta property="og:description" content="初中、高中、大学数学原创题目与完整解析。">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="home">
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html">
+      <span class="brand-name">林嘉潼</span>
+      <span class="brand-sub">Math Problem Archive</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">首页</a>
+      <a href="junior.html">初中</a>
+      <a href="senior.html">高中</a>
+      <a href="college.html">大学</a>
+      <a href="#about">关于</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow fade-up">Personal Collection of Problems</span>
+        <h1 class="hero-name fade-up">林嘉潼
+          <small>初中 · 高中 · 大学　数学题目与解析</small>
+        </h1>
+        <p class="hero-lead fade-up">
+          这里收录我自己编写与整理的数学题目，从初中的代数变形与平面几何，
+          到高中的数列、导数与解析几何，再到大学的分析与代数。
+          每道题都附有完整的思路与解析，欢迎自取练习，也欢迎交流指正。
+        </p>
+        <div class="hero-actions fade-up">
+          <a class="btn btn-primary" href="#cats">浏览题库</a>
+          <a class="btn btn-ghost" href="javascript:void(0)" id="random-jump">随机抽一题</a>
+        </div>
+        <div class="hero-stats fade-up">
+          <div><span class="stat-num" id="stat-total">—</span><span class="stat-label">题目总数</span></div>
+          <div><span class="stat-num">3</span><span class="stat-label">分类层次</span></div>
+          <div><span class="stat-num">2026</span><span class="stat-label">持续更新中</span></div>
+        </div>
+      </div>
+      <aside class="daily fade-up" id="daily">
+        <div class="daily-head">
+          <span class="daily-label">Problem of the Day</span>
+        </div>
+        <h3 class="daily-title">加载中…</h3>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 分类 -->
+  <section class="section" id="cats">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Levels</span>
+          <h2 class="section-title">按层次浏览</h2>
+        </div>
+        <p class="section-sub">三个层次，同一套"讲清楚为什么"的标准</p>
+      </div>
+      <div class="cat-grid" id="cat-grid"></div>
+    </div>
+  </section>
+
+  <!-- 最新添加 -->
+  <section class="section section-soft" id="latest">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Recently Added</span>
+          <h2 class="section-title">最新添加</h2>
+        </div>
+      </div>
+      <div class="latest-list" id="latest-list"></div>
+    </div>
+  </section>
+
+  <!-- 关于 -->
+  <section class="section" id="about">
+    <div class="container about-grid">
+      <div>
+        <span class="eyebrow">About</span>
+        <h2 class="section-title" style="margin-top:12px">关于这本题册</h2>
+      </div>
+      <div class="about-text">
+        <p>
+          我是林嘉潼。这个网站是我自己的数学题库，用来存放平时编写、整理和改编的题目。
+          题目按初中、高中、大学三个层次归类，每道题都标注了难度与知识点，
+          并给出可以直接"读懂思路而不只是核对答案"的解析。
+        </p>
+        <p>
+          题目的选材偏向"想通了就很简单，想不通就寸步难行"的类型：
+          初中偏代数变形与几何直观，高中偏方法与模型，大学偏概念与计算的细节。
+        </p>
+        <ul class="fact-list">
+          <li><span class="k">内容</span><span>初中 · 高中 · 大学数学</span></li>
+          <li><span class="k">形式</span><span>题干 + 答案 + 完整解析</span></li>
+          <li><span class="k">更新</span><span>不定期新增，标注收录日期</span></li>
+          <li><span class="k">使用</span><span>欢迎自取练习，转载注明出处</span></li>
+        </ul>
+        <p class="about-note">
+          发现题目或解析有误，非常欢迎告诉我——数学上的错误越早纠正越好。
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>© <span id="year">2026</span> 林嘉潼 · 数学题库</span>
+    <span class="footer-dots">
+      <a href="junior.html">初中题</a>
+      <a href="senior.html">高中题</a>
+      <a href="college.html">大学题</a>
+    </span>
+  </div>
+</footer>
+
+<script src="assets/js/problems.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var y = document.getElementById('year');
+    if (y) y.textContent = new Date().getFullYear();
+    var rnd = document.getElementById('random-jump');
+    if (rnd && typeof PROBLEMS !== 'undefined' && PROBLEMS.length) {
+      rnd.addEventListener('click', function () {
+        var p = PROBLEMS[Math.floor(Math.random() * PROBLEMS.length)];
+        location.href = p.level + '.html#' + p.id;
+      });
+    }
+  });
+</script>
+</body>
+</html>
