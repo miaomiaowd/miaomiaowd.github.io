@@ -1,0 +1,307 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的 · 林嘉潼大帝数学资源站</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1b3a5f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="数学资源站">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<script defer src="assets/js/pwa.js?v=202612121600"></script>
+<link rel="stylesheet" href="assets/css/style.css?v=202612121600">
+<style>
+  .me-wrap { padding: 40px 0 80px; }
+  .me-grid { display: grid; grid-template-columns: 300px 1fr; gap: 26px; align-items: start; }
+  @media (max-width: 880px) { .me-grid { grid-template-columns: 1fr; } }
+
+  .me-card { border: 1px solid var(--line); border-radius: 18px; background: #fff; padding: 26px; }
+  .me-avatar-box { text-align: center; }
+  .me-avatar {
+    width: 104px; height: 104px; border-radius: 50%; margin: 0 auto 14px;
+    background: var(--paper-2); border: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--serif); font-size: 38px; color: var(--navy);
+    overflow: hidden; background-size: cover; background-position: center;
+  }
+  .me-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .me-name { font-family: var(--serif); font-size: 21px; margin: 0 0 4px; }
+  .me-sub { font-size: 12.5px; color: var(--ink-3); margin: 0 0 16px; }
+  .me-facts { border-top: 1px solid var(--line); margin-top: 6px; padding-top: 14px; }
+  .me-fact { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; padding: 6px 0; }
+  .me-fact span:first-child { color: var(--ink-3); }
+  .me-fact .lock { color: var(--ink-3); font-size: 11px; margin-left: 5px; }
+
+  .me-block { border: 1px solid var(--line); border-radius: 18px; background: #fff; padding: 24px 26px; margin-bottom: 20px; }
+  .me-block h2 { font-size: 17px; margin: 0 0 6px; }
+  .me-block p.hint { font-size: 12.5px; color: var(--ink-3); margin: 0 0 16px; line-height: 1.7; }
+  .me-form { display: flex; flex-direction: column; gap: 14px; max-width: 420px; }
+  .me-field { display: flex; flex-direction: column; gap: 6px; }
+  .me-field > span { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
+  .me-field input[type=text], .me-field input[type=password] {
+    font-family: inherit; font-size: 15px; color: var(--ink);
+    padding: 10px 14px; border: 1px solid var(--line-strong); border-radius: 10px; outline: none;
+  }
+  .me-field input:focus { border-color: var(--navy); box-shadow: 0 0 0 3px rgba(27,58,95,.08); }
+  .me-field input[disabled] { background: var(--paper-2); color: var(--ink-3); cursor: not-allowed; }
+  .me-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .me-msg { font-size: 13px; padding: 9px 13px; border-radius: 9px; margin: 0; }
+  .me-msg.err { background: #fdf1f0; color: #a8332c; }
+  .me-msg.ok { background: #eff6f2; color: #22664f; }
+  .file-btn {
+    display: inline-block; font-size: 13px; padding: 8px 15px; border-radius: 9px;
+    border: 1px solid var(--line-strong); cursor: pointer; color: var(--ink-2);
+  }
+  .file-btn:hover { border-color: var(--navy); color: var(--navy); }
+  input[type=file] { display: none; }
+</style>
+<link rel="stylesheet" href="assets/css/role-theme.css?v=202612121600">
+</head>
+<body data-page="me">
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html">
+      <span class="brand-name">林嘉潼大帝</span>
+      <span class="brand-sub">Math Problem Archive</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">首页</a>
+      <a href="problems.html">妙题</a>
+      <a href="notes.html">妙知识点</a>
+      <a href="papers.html">妙文档</a>
+      <a href="teaching.html">妙上课</a>
+      <a href="index.html#about">关于</a>
+      <span id="nav-user"></span>
+    </nav>
+  </div>
+</header>
+
+<main class="me-wrap">
+  <div class="container">
+    <div class="me-grid">
+      <!-- 左：名片 -->
+      <section class="me-card me-avatar-box">
+        <div class="me-avatar" id="avatar"><span id="avatar-initial">—</span></div>
+        <h1 class="me-name" id="side-name">加载中…</h1>
+        <p class="me-sub" id="side-sub">—</p>
+        <div class="me-facts">
+          <div class="me-fact"><span>真实姓名</span><span id="f-real">—<i class="lock">不可修改</i></span></div>
+          <div class="me-fact"><span>学校</span><span id="f-school">—</span></div>
+          <div class="me-fact"><span>账号状态</span><span id="f-status">—</span></div>
+          <div class="me-fact"><span>注册时间</span><span id="f-created">—</span></div>
+        </div>
+      </section>
+
+      <!-- 右：编辑区 -->
+      <div>
+        <section class="me-block">
+          <h2>基本资料</h2>
+          <p class="hint">用户名和头像可以自己改；真实姓名由大帝核对，不能修改，如需更正请联系大帝。</p>
+          <form class="me-form" id="form-profile">
+            <label class="me-field">
+              <span>用户名</span>
+              <input id="in-username" type="text" maxlength="20" placeholder="2–20 个字符">
+            </label>
+            <label class="me-field">
+              <span>真实姓名</span>
+              <input id="in-real" type="text" disabled>
+            </label>
+            <div class="me-row">
+              <label class="file-btn" for="in-file">选择新头像</label>
+              <input id="in-file" type="file" accept="image/*">
+              <span class="hint" style="margin:0">建议正方形图片，会自动裁切压缩</span>
+            </div>
+            <p class="me-msg" id="msg-profile" hidden></p>
+            <div class="me-row">
+              <button class="btn btn-primary" type="submit" id="btn-save">保存资料</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="me-block">
+          <h2>好友与消息</h2>
+          <p class="hint">加好友之后才能互相聊天。好友页能看到谁在线、谁给你留了话。</p>
+          <div class="me-row">
+            <a class="btn btn-primary" href="friends.html">进入好友页</a>
+            <span class="hint" style="margin:0" id="fr-line"></span>
+          </div>
+        </section>
+
+        <section class="me-block">
+          <h2>修改密码</h2>
+          <p class="hint">至少 6 位。改完立即生效，下次登录用新密码。</p>
+          <form class="me-form" id="form-pwd">
+            <label class="me-field">
+              <span>新密码</span>
+              <input id="in-pwd" type="password" minlength="6" placeholder="至少 6 位">
+            </label>
+            <label class="me-field">
+              <span>再输一次</span>
+              <input id="in-pwd2" type="password" minlength="6" placeholder="确认新密码">
+            </label>
+            <p class="me-msg" id="msg-pwd" hidden></p>
+            <div class="me-row">
+              <button class="btn btn-primary" type="submit">更新密码</button>
+              <a class="btn btn-ghost" href="#" id="btn-logout">退出登录</a>
+            </div>
+          </form>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>© <span id="year">2026</span> 林嘉潼大帝 · 数学资源站</span>
+    <span class="footer-dots"><a href="index.html">回到首页</a></span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/auth.js?v=202612121600"></script>
+<script src="assets/js/content.js?v=202612121600"></script>
+<script src="assets/js/nav.js?v=202612121600"></script>
+<script>
+(function () {
+  var db = DADI.db();
+  var me = null;
+  var newAvatar = null;
+
+  function el(id) { return document.getElementById(id); }
+  function show(node, text, ok) {
+    node.hidden = false;
+    node.textContent = text;
+    node.className = 'me-msg ' + (ok ? 'ok' : 'err');
+  }
+  function fmt(t) {
+    if (!t) return '—';
+    var d = new Date(t);
+    var p = function (n) { return n < 10 ? '0' + n : n; };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  }
+  var STATUS = { active: '已通过', pending: '待审核', banned: '已封禁', rejected: '已拒绝' };
+
+  function paint() {
+    var p = me.profile || {};
+    var name = p.username || '—';
+    el('side-name').textContent = name;
+    el('side-sub').textContent = (p.role === 'admin' ? '大帝 · ' : p.role === 'niumo' ? '牛魔大帝 · ' : '子民 · ') + (STATUS[p.status] || p.status || '');
+    el('f-real').innerHTML = (p.real_name || '—') + '<i class="lock">不可修改</i>';
+    el('f-school').textContent = p.school || '—';
+    el('f-status').textContent = STATUS[p.status] || p.status || '—';
+    el('f-created').textContent = fmt(p.created_at);
+    el('in-username').value = p.username || '';
+    el('in-real').value = p.real_name || '';
+
+    var box = el('avatar');
+    if (p.avatar_url) {
+      box.style.backgroundImage = 'url("' + p.avatar_url + '")';
+      box.innerHTML = '';
+    } else if (!newAvatar) {
+      box.style.backgroundImage = '';
+      box.innerHTML = '<span>' + (name ? name.slice(0, 1).toUpperCase() : '—') + '</span>';
+    }
+    DADI.paintNav(me);
+  }
+
+  /* 头像：读文件 → 居中裁方 → 240px → JPEG 压缩成 dataURL */
+  el('in-file').addEventListener('change', function (e) {
+    var f = e.target.files && e.target.files[0];
+    if (!f) return;
+    if (!/^image\//.test(f.type)) { show(el('msg-profile'), '请选择图片文件。'); return; }
+    if (f.size > 8 * 1024 * 1024) { show(el('msg-profile'), '图片太大（超过 8MB），请先压缩。'); return; }
+    var rd = new FileReader();
+    rd.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var S = 240;
+        var side = Math.min(img.width, img.height);
+        var cv = document.createElement('canvas');
+        cv.width = S; cv.height = S;
+        var ctx = cv.getContext('2d');
+        ctx.drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, S, S);
+        newAvatar = cv.toDataURL('image/jpeg', 0.82);
+        var box = el('avatar');
+        box.style.backgroundImage = 'url("' + newAvatar + '")';
+        box.innerHTML = '';
+        show(el('msg-profile'), '头像已选好，点「保存资料」生效。', true);
+      };
+      img.onerror = function () { show(el('msg-profile'), '这张图片读不出来，换一张试试。'); };
+      img.src = rd.result;
+    };
+    rd.readAsDataURL(f);
+  });
+
+  /* 保存资料 */
+  el('form-profile').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var u = el('in-username').value.trim();
+    if (u.length < 2 || u.length > 20) { show(el('msg-profile'), '用户名需 2 到 20 个字符。'); return; }
+    var btn = el('btn-save');
+    btn.disabled = true; btn.textContent = '保存中…';
+    try {
+      var r = await db.rpc('update_my_profile', { p_username: u, p_avatar: newAvatar });
+      if (r.error) { show(el('msg-profile'), '保存失败：' + r.error.message); return; }
+      var res = r.data || {};
+      if (!res.ok) { show(el('msg-profile'), res.msg || '保存失败'); return; }
+      newAvatar = null;
+      me = await DADI.whoami();
+      paint();
+      show(el('msg-profile'), '已保存。', true);
+    } catch (err) {
+      show(el('msg-profile'), '保存失败：' + err.message);
+    } finally {
+      btn.disabled = false; btn.textContent = '保存资料';
+    }
+  });
+
+  /* 修改密码 */
+  el('form-pwd').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var p1 = el('in-pwd').value, p2 = el('in-pwd2').value;
+    if (p1.length < 6) { show(el('msg-pwd'), '密码至少 6 位。'); return; }
+    if (p1 !== p2) { show(el('msg-pwd'), '两次输入不一致。'); return; }
+    var btn = e.target.querySelector('button[type=submit]');
+    btn.disabled = true; btn.textContent = '更新中…';
+    var r = await db.auth.updateUser({ password: p1 });
+    btn.disabled = false; btn.textContent = '更新密码';
+    if (r.error) { show(el('msg-pwd'), DADI.translate(r.error.message)); return; }
+    el('in-pwd').value = ''; el('in-pwd2').value = '';
+    show(el('msg-pwd'), '密码已更新，下次登录请使用新密码。', true);
+  });
+
+  el('btn-logout').addEventListener('click', function (e) {
+    e.preventDefault();
+    DADI.logout().then(function () { location.href = 'index.html'; });
+  });
+
+  (async function () {
+    me = await DADI.requireActive();
+    if (!me) return;
+    paint();
+    loadSocial();
+  })();
+
+  async function loadSocial() {
+    try {
+      var fr = await db.from('friendships').select('id')
+        .or('requester.eq.' + me.uid + ',addressee.eq.' + me.uid)
+        .eq('status', 'accepted');
+      var ur = await db.from('messages').select('id', { count: 'exact', head: true })
+        .eq('recipient', me.uid).is('read_at', null);
+      if (fr.error) { el('fr-line').textContent = ''; return; }
+      var n = (fr.data || []).length;
+      var u = (ur && !ur.error && ur.count) || 0;
+      el('fr-line').textContent = '好友 ' + n + ' 人' + (u ? ' · ' + u + ' 条未读消息' : '');
+    } catch (e) {}
+  }
+})();
+</script>
+</body>
+</html>

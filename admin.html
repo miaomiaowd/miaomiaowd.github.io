@@ -1,0 +1,465 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大帝端 · 林嘉潼大帝数学资源站</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1b3a5f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="数学资源站">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<script defer src="assets/js/pwa.js?v=202612121600"></script>
+<link rel="stylesheet" href="assets/css/style.css?v=202612121600">
+<style>
+  .adm-wrap { padding: 34px 0 70px; }
+  .adm-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 22px; }
+  .adm-title { font-size: 27px; margin: 4px 0 0; }
+  .adm-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; margin-bottom: 26px; }
+  .adm-stat { border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; background: #fff; }
+  .adm-stat b { display: block; font-family: var(--serif); font-size: 26px; color: var(--navy); }
+  .adm-stat span { font-size: 12px; color: var(--ink-3); letter-spacing: .08em; }
+  .adm-block { border: 1px solid var(--line); border-radius: 16px; background: #fff; padding: 20px 22px; margin-bottom: 22px; }
+  .adm-block h3 { font-size: 17px; margin: 0 0 14px; display: flex; justify-content: space-between; align-items: center; }
+  .adm-block h3 em { font-style: normal; font-size: 12px; color: var(--ink-3); font-weight: 400; }
+  table.adm { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  table.adm th { text-align: left; font-weight: 500; font-size: 11.5px; letter-spacing: .1em; color: var(--ink-3); padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  table.adm td { padding: 11px 10px; border-bottom: 1px dashed var(--line); vertical-align: middle; }
+  table.adm tr:last-child td { border-bottom: none; }
+  .pill { display: inline-block; font-size: 11px; padding: 2px 9px; border-radius: 999px; }
+  .pill.active { background: #e9f5ef; color: #22664f; }
+  .pill.pending { background: #fdf3e3; color: #8a5a2b; }
+  .pill.banned { background: #fdeceb; color: #a8332c; }
+  .pill.rejected { background: #eef0f3; color: #6b7685; }
+  .pill.role-niumo { background: #efe9fb; color: #5b3a8a; }
+  .dot-on { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #2f8f6b; margin-right: 5px; }
+  .dot-off { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #c9cfd8; margin-right: 5px; }
+  .btn-xs { font: inherit; font-size: 12px; padding: 5px 11px; border-radius: 8px; border: 1px solid var(--line-strong); background: #fff; cursor: pointer; margin-right: 6px; }
+  .btn-xs:hover { border-color: var(--navy); color: var(--navy); }
+  .btn-xs.danger { border-color: #e6b8b4; color: #a8332c; }
+  .adm-empty { font-size: 13.5px; color: var(--ink-3); padding: 16px 2px; }
+  .adm-note { font-size: 12px; color: var(--ink-3); margin: 10px 0 0; line-height: 1.8; }
+  .adm-toc { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 0 0 18px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; background: #fbfcfe; }
+  .adm-toc strong { font-size: 12px; color: var(--ink-3); letter-spacing: .08em; }
+  .adm-toc-grid { display: flex; gap: 8px; flex-wrap: wrap; }
+  .adm-toc-grid a { font-size: 12.5px; text-decoration: none; color: var(--navy); border: 1px solid var(--line-strong); border-radius: 999px; padding: 4px 11px; background: #fff; }
+  .adm-toc-grid a:hover { border-color: var(--navy); background: #f2f6fb; }
+  .tb-detail { font-size: 12.5px; color: var(--ink-2); line-height: 1.7; white-space: pre-wrap; max-width: 680px; }
+  .tb-files-mini { font-size: 12px; line-height: 1.7; }
+  .tb-files-mini a { color: var(--navy); }
+  .cm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 22px; }
+  .cm-card { border: 1px solid var(--line); border-radius: 12px; padding: 16px; background: #fbfcfe; }
+  .cm-card h4 { margin: 0 0 12px; font-size: 15px; }
+  .cm-card label { display: block; font-size: 12px; color: var(--ink-3); margin: 9px 0 4px; }
+  .cm-card input[type=text], .cm-card input[type=date], .cm-card input[type=file], .cm-card select, .cm-card textarea {
+    width: 100%; box-sizing: border-box; font: inherit; font-size: 13px; padding: 8px 10px;
+    border: 1px solid var(--line-strong); border-radius: 9px; background: #fff; color: var(--ink);
+  }
+  .cm-card textarea { min-height: 150px; resize: vertical; line-height: 1.6; }
+  .cm-card textarea.cm-note-ta { min-height: 78px; }
+  .cm-card input[type=file] { padding: 6px; }
+  .cm-card button { margin-top: 12px; }
+  .cm-key { display: flex; gap: 8px; align-items: flex-end; flex-wrap: wrap; }
+  .cm-key input { flex: 1; min-width: 240px; }
+  .cm-key button { margin-top: 0; }
+  .cm-ai-row { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 10px; }
+  .cm-ai-row input, .cm-ai-row select { width: 100%; height: 42px; box-sizing: border-box; font: inherit; font-size: 13px; padding: 8px 10px; border: 1px solid var(--line-strong); border-radius: 9px; background: #fff; color: var(--ink); }
+  .cm-ai-row button { margin-top: 0; }
+  .cm-lab { display: block; font-size: 12px; color: var(--ink-3); margin-bottom: 4px; }
+  /* 手机窄屏：思考强度和上面两个输入框一样占满一行 */
+  @media (max-width: 560px) { .cm-eff-slot { flex: 1 1 100% !important; } }
+  .cm-status { font-size: 12.5px; min-height: 20px; margin: 12px 0 0; }
+  /* 内容列表：窄屏改成表格内部横滑，页面本身不横向溢出 */
+  .cm-list-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .cm-list-scroll table.adm { min-width: 420px; }
+  .cm-list-more { margin-top: 12px; text-align: center; }
+  .cm-readonly { color: var(--ink-3); font-size: 12px; }
+  /* 手机窄屏：只留「类型 / 标题 / 操作」，日期收进标题区的换行里，避免要横滑才能点到编辑 */
+  @media (max-width: 560px) {
+    .cm-list-scroll table.adm { min-width: 0; }
+    .cm-list-scroll table.adm th:nth-child(3),
+    .cm-list-scroll table.adm td:nth-child(3) { display: none; }
+    .cm-list-scroll table.adm th:nth-child(1),
+    .cm-list-scroll table.adm td:nth-child(1) { white-space: nowrap; padding-right: 9px; width: 1%; }
+    .cm-list-scroll table.adm th:nth-child(2),
+    .cm-list-scroll table.adm td:nth-child(2) { padding-left: 4px; }
+    .cm-list-scroll table.adm th:nth-child(4),
+    .cm-list-scroll table.adm td:nth-child(4) { white-space: nowrap; text-align: right; padding-left: 4px; width: 1%; }
+  }
+  .cm-pv { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-bottom: 12px; background: #fff; font-size: 13px; line-height: 1.75; }
+  .cm-pv h4 { margin: 0 0 6px; font-size: 14px; color: var(--navy); }
+  .cm-pv-meta { color: var(--ink-3); font-size: 12px; margin: 0 0 8px; }
+  .cm-files { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .cm-chip { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 4px 6px; border: 1px solid var(--line-strong); border-radius: 9px; background: #fff; font-size: 12px; }
+  .cm-chip img { width: 38px; height: 38px; object-fit: cover; border-radius: 5px; display: block; }
+  .cm-chip-tag { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 5px; background: #eef2f8; color: var(--navy); font-size: 11px; font-weight: 700; }
+  .cm-chip-name { max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cm-chip button { margin: 0; padding: 0 3px; border: 0; background: none; color: #a8332c; font-size: 15px; line-height: 1; cursor: pointer; }
+  .cm-hint { font-size: 11.5px; color: var(--ink-3); line-height: 1.65; margin: 6px 0 0; }
+  .cm-diag { display: none; margin: 10px 0 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px; background: #fff; font: 12px/1.7 Consolas, monospace; color: var(--ink-2); white-space: pre-wrap; word-break: break-word; }
+</style>
+<link rel="stylesheet" href="assets/css/modal.css?v=202612121600">
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="assets/css/role-theme.css?v=202612121600">
+</head>
+<body data-page="admin">
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html">
+      <span class="brand-name">林嘉潼大帝</span>
+      <span class="brand-sub">Math Problem Archive</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">首页</a>
+      <a href="problems.html">妙题</a>
+      <a href="notes.html">妙知识点</a>
+      <a href="papers.html">妙文档</a>
+      <a href="admin.html" class="is-active">大帝端</a>
+      <span id="nav-user"></span>
+    </nav>
+  </div>
+</header>
+
+<main class="adm-wrap">
+  <div class="container">
+    <div class="adm-head">
+      <div>
+        <span class="eyebrow">Admin</span>
+        <h1 class="adm-title">大帝端</h1>
+      </div>
+      <button class="btn-xs" id="refresh" type="button">刷新数据</button>
+    </div>
+
+    <div class="adm-toc">
+      <strong>目录</strong>
+      <div class="adm-toc-grid">
+        <a href="#tributes">批奏折</a>
+        <a href="#pending">审核子民申请</a>
+        <a href="#all">全体子民</a>
+        <a href="#visits">浏览记录</a>
+        <a href="#content">内容管理</a>
+      </div>
+    </div>
+
+    <div class="adm-stats" id="stats"></div>
+
+    <div class="adm-block" id="tributes">
+      <h3>批奏折 <em id="tribute-count"></em></h3>
+      <div id="tribute-list"></div>
+      <p class="cm-status" id="tribute-status"></p>
+    </div>
+
+    <div class="adm-block" id="pending">
+      <h3>待审核申请 <em id="pending-count"></em></h3>
+      <div id="pending-list"></div>
+    </div>
+
+    <div class="adm-block" id="all">
+      <h3>全体子民 <em id="all-count"></em></h3>
+      <div id="all-list"></div>
+      <p class="adm-note">「在线」判定：最近 5 分钟内有心跳（页面打开时每 60 秒自动上报）。</p>
+    </div>
+
+    <div class="adm-block" id="visits">
+      <h3>最近浏览记录 <em>最新 60 条</em></h3>
+      <div id="visit-list"></div>
+    </div>
+
+    <div class="adm-block" id="content">
+      <h3>内容管理 <em>上传试卷 / AI 出题 / 发布知识点</em></h3>
+      <div class="cm-ai">
+        <div class="cm-ai-row">
+          <div style="flex:2;min-width:260px">
+            <label class="cm-lab">接口地址（学校/中转平台，填到 /v1 为止）</label>
+            <input type="text" id="cm-base" placeholder="https://xxx.edu.cn/v1" autocomplete="off">
+          </div>
+          <div style="flex:1;min-width:180px">
+            <label class="cm-lab">模型名（要支持图片）</label>
+            <input type="text" id="cm-model" list="cm-model-list" placeholder="deepseek-flash" autocomplete="off">
+            <datalist id="cm-model-list"></datalist>
+          </div>
+          <div class="cm-eff-slot" style="flex:0 1 190px;min-width:150px">
+            <label class="cm-lab">思考强度</label>
+            <select id="cm-effort">
+              <option value="">自动（推荐）</option>
+              <option value="low">低 · 快</option>
+              <option value="medium">中</option>
+              <option value="high">高 · 细</option>
+              <option value="off">关 · 不思考</option>
+            </select>
+          </div>
+        </div>
+        <div class="cm-ai-row">
+          <div style="flex:1;min-width:240px">
+            <label class="cm-lab">API Key（学校 Key 也可以，只存本机浏览器，填一次）</label>
+            <input type="text" id="cm-key" placeholder="sk-... / 学校 Key" autocomplete="off">
+          </div>
+          <button class="btn-xs" id="cm-save-key" type="button">保存并验证</button>
+          <button class="btn-xs" id="cm-models" type="button">拉取模型列表</button>
+          <button class="btn-xs" id="cm-diag" type="button">环境自检</button>
+          <button class="btn-xs" id="cm-share-save" type="button">保存为共享配置</button>
+          <button class="btn-xs" id="cm-share-load" type="button">读取共享配置</button>
+        </div>
+      </div>
+      <p class="cm-hint">共享配置会把接口/模型/Key 存到数据库，只有大帝和牛魔能读；牛魔首次会自动读取，自己保存过则优先用本机，可点「读取共享配置」切换。</p>
+      <pre class="cm-diag" id="cm-diag-out"></pre>
+
+      <div class="cm-grid" style="margin-top:18px">
+        <div class="cm-card">
+          <h4>① 上传试卷 PDF</h4>
+          <label>PDF 文件</label>
+          <input type="file" id="cm-pdf" accept="application/pdf,.pdf">
+          <label>试卷标题</label>
+          <input type="text" id="cm-pdf-title" placeholder="如：概率论 期末考试模拟试卷">
+          <label>科目</label>
+          <input type="text" id="cm-pdf-subject" placeholder="如：概率论">
+          <label>学段</label>
+          <select id="cm-pdf-level">
+            <option value="junior">初中</option>
+            <option value="senior">高中</option>
+            <option value="college" selected>大学</option>
+          </select>
+          <label>类型</label>
+          <input type="text" id="cm-pdf-kind" placeholder="模拟卷 / 真题 / 单元卷">
+          <label>日期</label>
+          <input type="date" id="cm-pdf-date">
+          <label>说明</label>
+          <input type="text" id="cm-pdf-note" placeholder="一句话介绍这份卷子">
+          <button class="btn-xs" id="cm-upload-pdf" type="button">上传并发布</button>
+        </div>
+
+        <div class="cm-card">
+          <h4>② 上传题目 → AI 整理</h4>
+          <label>产出到</label>
+          <select id="cm-target">
+            <option value="both" selected>妙题 + 妙知识点</option>
+            <option value="problem">只要妙题</option>
+            <option value="note">只要妙知识点</option>
+          </select>
+          <label>科目</label>
+          <input type="text" id="cm-subject" placeholder="如：概率论">
+          <label>学段</label>
+          <select id="cm-level">
+            <option value="junior">初中</option>
+            <option value="senior">高中</option>
+            <option value="college" selected>大学</option>
+          </select>
+          <label>题目文件（PDF / 截图，可多选）</label>
+          <input type="file" id="cm-files" accept="application/pdf,image/png,image/jpeg,image/webp,image/gif" multiple>
+          <p class="cm-hint">PDF 会逐页识别；截图可直接 Ctrl+V 粘贴到下面文本框。一次合计最多 100 页（PDF 页数与截图张数相加），会自动分成每 4–10 页一批依次整理（页数越多每批越大）。图片会临时上传到站点存储作中转，分析完自动删除。</p>
+          <div class="cm-files" id="cm-files-list"></div>
+          <label>题目原文（可粘贴 LaTeX，如 $x^2$、$$\int_0^1$$）</label>
+          <textarea id="cm-text" placeholder="把题目粘贴到这里；也可以直接 Ctrl+V 粘贴截图…"></textarea>
+          <p class="cm-hint">材料有完整答案：AI 只修改答案；没有答案或只有部分提示：AI 给出完整答案。</p>
+          <label>给 AI 的额外要求（可选）</label>
+          <textarea id="cm-note" class="cm-note-ta" placeholder="例如：只整理第 2 题 / 只要 2.3 节 / 不要给答案 / 答案保留原写法 / 这几页只有上半部分是题目…"></textarea>
+          <p class="cm-hint">留空就按默认规则处理。写了就照你的来：挑哪几题、要不要答案、讲多细都能提。</p>
+          <button class="btn-xs" id="cm-analyze" type="button">交给 AI 分析</button>
+          <button class="btn-xs" id="cm-publish" type="button" style="display:none">确认发布</button>
+          <div id="cm-preview" style="margin-top:14px"></div>
+        </div>
+      </div>
+
+      <p class="cm-status" id="cm-status"></p>
+
+      <h4 style="font-size:14px;margin:22px 0 8px">已发布内容 <em id="cm-list-count" style="font-size:11px;color:var(--ink-3);font-weight:400"></em></h4>
+      <div id="cm-list"></div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>© <span id="year">2026</span> 林嘉潼大帝 · 数学资源站</span>
+    <span class="footer-dots"><a href="index.html">回到首页</a></span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/auth.js?v=202612121600"></script>
+<script src="assets/js/content.js?v=202612121600"></script>
+<script src="assets/js/pdf.min.js?v=202612121600"></script>
+<script src="assets/vendor/katex/katex.min.js"></script>
+<script src="assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script src="assets/js/content-admin.js?v=202612121600"></script>
+<script src="assets/js/tribute-admin.js?v=202612121600"></script>
+<script>
+(function () {
+  var db = DADI.db();
+  var me = null;
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function fmt(t) {
+    if (!t) return '—';
+    var d = new Date(t);
+    var p = function (n) { return n < 10 ? '0' + n : n; };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+  function online(p) {
+    if (!p.last_seen) return false;
+    return (Date.now() - new Date(p.last_seen).getTime()) < 5 * 60 * 1000;
+  }
+  function pill(status) {
+    var map = { active: '已通过', pending: '待审核', banned: '已封禁', rejected: '已拒绝' };
+    return '<span class="pill ' + status + '">' + (map[status] || status) + '</span>';
+  }
+
+  async function load() {
+    var pr = await db.from('profiles').select('*').order('created_at', { ascending: false });
+    var rows = pr.data || [];
+    if (pr.error) {
+      document.getElementById('all-list').innerHTML = '<div class="adm-empty">读取失败：' + esc(pr.error.message) + '</div>';
+      return;
+    }
+
+    var pending = rows.filter(function (r) { return r.status === 'pending'; });
+    var actives = rows.filter(function (r) { return r.status === 'active'; });
+    var ons = rows.filter(online);
+
+    document.getElementById('stats').innerHTML =
+      stat(rows.length, '注册总数') +
+      stat(pending.length, '待审核') +
+      stat(actives.length, '已通过') +
+      stat(ons.length, '当前在线');
+
+    document.getElementById('pending-count').textContent = pending.length ? pending.length + ' 条待处理' : '无';
+    document.getElementById('pending-list').innerHTML = pending.length
+      ? table(pending, true)
+      : '<div class="adm-empty">没有待审核的申请。</div>';
+
+    document.getElementById('all-count').textContent = rows.length + ' 人';
+    document.getElementById('all-list').innerHTML = rows.length
+      ? table(rows, false)
+      : '<div class="adm-empty">还没有人注册。</div>';
+
+    var vs = await db.from('visits').select('*').order('created_at', { ascending: false }).limit(60);
+    var nameOf = {};
+    rows.forEach(function (r) { nameOf[r.owner_id] = r.username; });
+    var items = vs.data || [];
+    document.getElementById('visit-list').innerHTML = items.length
+      ? '<table class="adm"><thead><tr><th>时间</th><th>子民</th><th>动作</th><th>对象</th></tr></thead><tbody>' +
+        items.map(function (v) {
+          return '<tr><td>' + fmt(v.created_at) + '</td><td>' + esc(nameOf[v.owner_id] || '（已注销）') +
+            '</td><td>' + esc(v.action) + '</td><td>' + esc(v.target || '—') + '</td></tr>';
+        }).join('') + '</tbody></table>'
+      : '<div class="adm-empty">暂无记录。</div>';
+  }
+
+  function stat(n, label) {
+    return '<div class="adm-stat"><b>' + n + '</b><span>' + label + '</span></div>';
+  }
+
+  function table(rows, isPending) {
+    var head = '<table class="adm"><thead><tr><th>用户名</th><th>姓名</th><th>学校</th><th>状态</th><th>最后登录</th><th>操作</th></tr></thead><tbody>';
+    var body = rows.map(function (r) {
+      var on = online(r);
+      var ops = '';
+      if (r.status === 'pending') {
+        ops += '<button class="btn-xs" data-act="active" data-id="' + r.owner_id + '">通过</button>';
+        ops += '<button class="btn-xs danger" data-act="rejected" data-id="' + r.owner_id + '">拒绝</button>';
+      } else if (r.status === 'banned') {
+        ops += '<button class="btn-xs" data-act="active" data-id="' + r.owner_id + '">解封</button>';
+      } else if (r.role !== 'admin') {
+        ops += '<button class="btn-xs danger" data-act="banned" data-id="' + r.owner_id + '">封禁</button>';
+      } else {
+        ops += '<span class="adm-empty" style="padding:0">大帝</span>';
+      }
+      if (r.role === 'niumo') {
+        ops += '<button class="btn-xs" data-act="role_user" data-id="' + r.owner_id + '" data-user="' + esc(r.username) + '">取消牛魔</button>';
+      } else if (r.role !== 'admin' && r.status === 'active') {
+        ops += '<button class="btn-xs" data-act="role_niumo" data-id="' + r.owner_id + '" data-user="' + esc(r.username) + '">设为牛魔</button>';
+      }
+      if (r.role !== 'admin') {
+        ops += '<button class="btn-xs" data-act="reset" data-user="' + esc(r.username) + '">重置密码</button>';
+      }
+      return '<tr>' +
+        '<td><span class="' + (on ? 'dot-on' : 'dot-off') + '"></span>' + esc(r.username) +
+          (r.role === 'niumo' ? ' <span class="pill role-niumo">牛魔大帝</span>' : '') + '</td>' +
+        '<td>' + esc(r.real_name) + '</td>' +
+        '<td>' + esc(r.school) + '</td>' +
+        '<td>' + pill(r.status) + '</td>' +
+        '<td>' + fmt(r.last_login) + '</td>' +
+        '<td>' + ops + '</td></tr>';
+    }).join('');
+    return head + body + '</tbody></table>';
+  }
+
+  document.addEventListener('click', async function (e) {
+    var btn = e.target.closest('[data-act]');
+    if (!btn) return;
+    var act = btn.getAttribute('data-act');
+    var id = btn.getAttribute('data-id');
+
+    /* 重置密码：走数据库受控函数 admin_reset_password */
+    if (act === 'reset') {
+      var user = btn.getAttribute('data-user');
+      var p1 = prompt('给「' + user + '」设置新密码（至少 6 位）：');
+      if (p1 === null) return;
+      p1 = String(p1).trim();
+      if (p1.length < 6) { alert('密码至少 6 位。'); return; }
+      var p2 = prompt('再输一次确认：');
+      if (p2 !== p1) { alert('两次输入不一致，已取消。'); return; }
+      btn.disabled = true;
+      btn.textContent = '重置中…';
+      var rr = await db.rpc('admin_reset_password', { p_username: user, p_newpass: p1 });
+      btn.disabled = false;
+      btn.textContent = '重置密码';
+      if (rr.error) { alert('重置失败：' + rr.error.message); return; }
+      var res = rr.data || {};
+      if (res.ok) alert('已把「' + user + '」的密码改成新密码，请把它告诉对方。');
+      else alert('未成功：' + (res.msg || '未知原因'));
+      await load();
+      return;
+    }
+
+    if (act === 'role_niumo') {
+      var uname = btn.getAttribute('data-user') || '该用户';
+      if (!confirm('把「' + uname + '」设为牛魔大帝？\n他将获得牛魔端，可以上传妙题和妙文档。')) return;
+      btn.disabled = true;
+      var rn = await db.from('profiles').update({ role: 'niumo', status: 'active' }).eq('owner_id', id);
+      btn.disabled = false;
+      if (rn.error) { alert('设置失败：' + rn.error.message); return; }
+      alert('已把「' + uname + '」设为牛魔大帝，让他重新登录后进牛魔端。');
+      await load();
+      return;
+    }
+    if (act === 'role_user') {
+      var uname2 = btn.getAttribute('data-user') || '该用户';
+      if (!confirm('取消「' + uname2 + '」的牛魔大帝身份？')) return;
+      btn.disabled = true;
+      var ru = await db.from('profiles').update({ role: 'user' }).eq('owner_id', id);
+      btn.disabled = false;
+      if (ru.error) { alert('操作失败：' + ru.error.message); return; }
+      alert('已取消「' + uname2 + '」的牛魔大帝身份。');
+      await load();
+      return;
+    }
+
+    if (act === 'banned' && !confirm('确认封禁这个账号？封禁后他无法登录。')) return;
+    btn.disabled = true;
+    var r = await db.from('profiles').update({ status: act }).eq('owner_id', id);
+    if (r.error) { alert('操作失败：' + r.error.message); btn.disabled = false; return; }
+    await load();
+  });
+
+  document.getElementById('refresh').addEventListener('click', load);
+
+  (async function () {
+    me = await DADI.requireAdmin();
+    if (!me) return;
+    DADI.paintNav(me);
+    await load();
+    if (window.DADI_CM) await DADI_CM.init();
+    if (window.DADI_TRIBUTE) await DADI_TRIBUTE.init();
+    setInterval(load, 60000);
+  })();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>登录 · 林嘉潼大帝数学资源站</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1b3a5f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="数学资源站">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<script defer src="assets/js/pwa.js?v=202612121600"></script>
+<link rel="stylesheet" href="assets/css/style.css?v=202612121600">
+<link rel="stylesheet" href="assets/css/role-theme.css?v=202612121600">
+</head>
+<body data-page="login">
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html">
+      <span class="brand-name">林嘉潼大帝</span>
+      <span class="brand-sub">Math Problem Archive</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">首页</a>
+      <a href="papers.html">妙文档</a>
+      <a href="teaching.html">妙上课</a>
+      <a href="index.html#about">关于</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="section auth-section">
+    <div class="container">
+      <div class="auth-card">
+        <span class="eyebrow">Sign in</span>
+        <h1 class="auth-title">登录</h1>
+        <p class="auth-sub">子民端需大帝审核通过后方可使用。</p>
+
+        <form class="auth-form" id="login-form" autocomplete="off">
+          <label class="auth-field">
+            <span>用户名</span>
+            <input id="account" type="text" placeholder="你的用户名" required>
+          </label>
+          <label class="auth-field">
+            <span>密码</span>
+            <input id="password" type="password" placeholder="密码" required>
+          </label>
+          <button class="btn btn-primary auth-submit" type="submit">登录</button>
+          <p class="auth-msg" id="msg" hidden></p>
+        </form>
+
+        <p class="auth-foot">还没有账号？<a href="register.html">申请注册</a>（需大帝审核）</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>© <span id="year">2026</span> 林嘉潼大帝 · 数学资源站</span>
+    <span class="footer-dots"><a href="index.html">回到首页</a></span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/auth.js?v=202612121600"></script>
+<script src="assets/js/content.js?v=202612121600"></script>
+<script>
+(function () {
+  var msg = document.getElementById('msg');
+  var form = document.getElementById('login-form');
+  var params = new URLSearchParams(location.search);
+
+  function show(text, ok) {
+    msg.hidden = false;
+    msg.textContent = text;
+    msg.className = 'auth-msg' + (ok ? ' is-ok' : ' is-err');
+  }
+
+  var state = params.get('state');
+  if (state === 'pending') show('你的注册申请还在审核中，通过后即可进入。');
+  else if (state === 'banned') show('该账号已被封禁，如有疑问请联系大帝。');
+  else if (state === 'rejected') show('该注册申请未通过审核。');
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var account = document.getElementById('account').value.trim();
+    var password = document.getElementById('password').value;
+    if (!account || !password) return;
+    var btn = form.querySelector('button[type=submit]');
+    btn.disabled = true; btn.textContent = '登录中…';
+    try {
+      var me = await DADI.login(account, password);
+      if (me.role === 'admin') { location.replace('admin.html'); return; }
+      if (me.role === 'niumo' && me.status === 'active') { location.replace('niumo.html'); return; }
+      if (me.status === 'pending') show('你的注册申请还在审核中，通过后即可进入。');
+      else if (me.status === 'rejected') show('该注册申请未通过审核。');
+      else if (me.status === 'banned') show('该账号已被封禁。');
+      else {
+        var next = params.get('next');
+        location.replace(next ? decodeURIComponent(next) : 'problems.html');
+        return;
+      }
+    } catch (err) {
+      show(err.message || '登录失败，请稍后重试。');
+    } finally {
+      btn.disabled = false; btn.textContent = '登录';
+    }
+  });
+})();
+</script>
+</body>
+</html>

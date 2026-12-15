@@ -1,0 +1,89 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>妙上课 · 林嘉潼大帝</title>
+<meta name="description" content="初中、高中、大学数学备课资料，需要密钥才能查看。">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1b3a5f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="数学资源站">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<script defer src="assets/js/pwa.js?v=202612121600"></script>
+<link rel="stylesheet" href="assets/css/style.css?v=202612121600">
+<link rel="stylesheet" href="assets/css/role-theme.css?v=202612121600">
+</head>
+<body data-page="teaching">
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html">
+      <span class="brand-name">林嘉潼大帝</span>
+      <span class="brand-sub">Math Problem Archive</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">首页</a>
+      <a href="problems.html">妙题</a>
+      <a href="notes.html">妙知识点</a>
+      <a href="papers.html">妙文档</a>
+      <a href="teaching.html">妙上课</a>
+      <span id="nav-user"></span>
+      <a href="index.html#about">关于</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-head has-wall">
+    <div class="page-wall" id="teaching-wall" aria-hidden="true">
+      <div class="wall-slide is-on" data-bg="assets/img/wallpaper/teaching/t01.jpg"></div>
+      <div class="wall-slide" data-bg="assets/img/wallpaper/teaching/t02.jpg"></div>
+      <div class="wall-slide" data-bg="assets/img/wallpaper/teaching/t03.jpg"></div>
+      <div class="wall-slide" data-bg="assets/img/wallpaper/teaching/t04.jpg"></div>
+      <div class="wall-slide" data-bg="assets/img/wallpaper/teaching/t05.jpg"></div>
+      <div class="wall-slide" data-bg="assets/img/wallpaper/teaching/t06.jpg"></div>
+      <div class="wall-veil page-veil"></div>
+    </div>
+    <div class="container">
+      <span class="eyebrow">Module Ⅳ · Teaching</span>
+      <h1 class="page-title">妙上课</h1>
+      <p class="page-desc">按初中、高中、大学分组的备课资料。每组需要各自的密钥才能展开文档列表，密钥请向林嘉潼索取。</p>
+    </div>
+    <div class="wall-dots" id="teaching-dots"></div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="teach-grid" id="teach-grid"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>© <span id="year">2026</span> 林嘉潼大帝 · 数学资源站</span>
+    <span class="footer-dots">
+      <a href="problems.html">妙题</a>
+      <a href="notes.html">妙知识点</a>
+      <a href="papers.html">妙文档</a>
+      <a href="teaching.html">妙上课</a>
+    </span>
+  </div>
+</footer>
+
+<script src="assets/js/problems.js?v=202612121600"></script>
+<script src="assets/js/notes.js?v=202612121600"></script>
+<script src="assets/js/papers.js?v=202612121600"></script>
+<script src="assets/js/teaching.js?v=202612121600"></script>
+<script src="assets/js/app.js?v=202612121600"></script>
+<script>var y=document.getElementById('year');if(y)y.textContent=new Date().getFullYear();</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/auth.js?v=202612121600"></script>
+<script src="assets/js/content.js?v=202612121600"></script>
+<script src="assets/js/nav.js?v=202612121600"></script>
+</body>
+</html>

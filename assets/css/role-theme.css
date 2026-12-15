@@ -1,0 +1,121 @@
+/* ============================================================
+   角色配色：牛魔端 = 大红，大帝端 = 金黄
+   只在 body[data-page] 上生效，不影响前台页面
+   ============================================================ */
+
+/* 牛魔端 · 大红 */
+body[data-page="niumo"] {
+  --role: #c8102e;
+  --role-deep: #a30c25;
+  --role-ink: #ffffff;
+}
+
+/* 大帝端 · 金黄 */
+body[data-page="admin"] {
+  --role: #e6b422;
+  --role-deep: #c99a10;
+  --role-ink: #2a1e00;
+}
+
+body[data-page="niumo"] .btn-xs,
+body[data-page="admin"] .btn-xs {
+  background: var(--role);
+  border-color: var(--role);
+  color: var(--role-ink);
+  font-weight: 600;
+  transition: background .18s ease, border-color .18s ease, color .18s ease;
+}
+
+body[data-page="niumo"] .btn-xs:hover,
+body[data-page="admin"] .btn-xs:hover {
+  background: var(--role-deep);
+  border-color: var(--role-deep);
+  color: var(--role-ink);
+}
+
+body[data-page="niumo"] .btn-xs:disabled,
+body[data-page="admin"] .btn-xs:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+/* 危险操作（封禁 / 驳回 / 删除）保持红字白底，不染角色色 */
+body[data-page="niumo"] .btn-xs.danger,
+body[data-page="admin"] .btn-xs.danger {
+  background: #fff;
+  border-color: #e6b8b4;
+  color: #a8332c;
+}
+body[data-page="niumo"] .btn-xs.danger:hover,
+body[data-page="admin"] .btn-xs.danger:hover {
+  background: #fdeceb;
+  border-color: #a8332c;
+  color: #a8332c;
+}
+
+/* 弹窗 / 预览里的按钮同样跟随角色色 */
+body[data-page="niumo"] .cm-modal-actions .btn-xs,
+body[data-page="admin"] .cm-modal-actions .btn-xs {
+  color: var(--role-ink);
+}
+
+/* ============================================================
+   右下角常驻悬浮徽章：跟着「当前身份」走，而不是跟着页面
+   （auth.js 会加 .admin / .niumo 类，任何页面都生效）
+   ============================================================ */
+.admin-fab.admin {
+  background: #e6b422;
+  color: #2a1e00;
+  box-shadow: 0 12px 26px -14px rgba(201, 154, 16, 0.95);
+}
+.admin-fab.admin:hover {
+  background: #c99a10;
+  color: #2a1e00;
+  box-shadow: 0 18px 32px -14px rgba(201, 154, 16, 1);
+}
+
+.admin-fab.niumo {
+  background: #c8102e;
+  color: #fff;
+  box-shadow: 0 12px 26px -14px rgba(163, 12, 37, 0.95);
+}
+.admin-fab.niumo:hover {
+  background: #a30c25;
+  color: #fff;
+  box-shadow: 0 18px 32px -14px rgba(163, 12, 37, 1);
+}
+
+/* ============================================================
+   牛魔端「进贡相关」按钮：金黄（其余牛魔端按钮仍是大红）
+   —— #tb-submit「上传并进贡」、附件删除 ×（.tb-chip button）
+   ============================================================ */
+body[data-page="niumo"] #tb-submit,
+body[data-page="niumo"] .tb-chip button {
+  background: #e6b422;
+  border-color: #e6b422;
+  color: #2a1e00;
+  font-weight: 700;
+}
+
+body[data-page="niumo"] #tb-submit:hover,
+body[data-page="niumo"] .tb-chip button:hover {
+  background: #c99a10;
+  border-color: #c99a10;
+  color: #2a1e00;
+}
+
+body[data-page="niumo"] #tb-submit:disabled {
+  background: #f0d487;
+  border-color: #f0d487;
+  color: #6b5410;
+  opacity: .85;
+}
+
+/* 附件小标签里的 × ：做成小小的金色圆角块，不再是一条红字 */
+body[data-page="niumo"] .tb-chip button {
+  padding: 0 5px;
+  border: 1px solid #e6b422;
+  border-radius: 6px;
+  line-height: 1.35;
+  box-shadow: 0 2px 6px -3px rgba(201, 154, 16, .9);
+}

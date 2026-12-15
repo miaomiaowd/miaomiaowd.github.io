@@ -1,0 +1,71 @@
+.cm-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(18, 32, 48, .42);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.cm-modal-box {
+  width: 100%;
+  max-width: 760px;
+  max-height: 88vh;
+  overflow: auto;
+  background: #fff;
+  border-radius: 16px;
+  padding: 22px 24px;
+  box-shadow: 0 24px 70px rgba(18, 32, 48, .24);
+}
+.cm-modal-box h3 { margin: 0 0 14px; font-size: 18px; }
+.cm-modal-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
+.cm-field { min-width: 0; }
+.cm-field.full { grid-column: 1 / -1; }
+.cm-field label { display: block; font-size: 12px; color: var(--ink-3); margin-bottom: 4px; }
+/* 题干/答案/解析：标签与「插入图片」一行两端对齐，选文件的框藏起来 */
+.cm-area-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+.cm-area-head label { margin-bottom: 0; }
+.cm-area-head input[type="file"] { display: none; }
+/* 低调的次级按钮：别跟「保存修改」抢眼。
+   必须带 body[data-page] 才压得住 role-theme.css 的
+   body[data-page="admin"] .btn-xs（那条权重更高且后加载） */
+body[data-page] .cm-area-head .btn-xs {
+  margin: 0; padding: 3px 9px; font-size: 12px; line-height: 1.5; font-weight: 500;
+  background: #fff; color: var(--ink-3); border: 1px solid var(--line-strong);
+  border-radius: 7px; box-shadow: none;
+  transition: color .15s ease, border-color .15s ease, background .15s ease;
+}
+body[data-page] .cm-area-head .btn-xs:hover {
+  color: var(--ink); border-color: var(--ink-3); background: #f6f8fa;
+}
+body[data-page] .cm-area-head .btn-xs:disabled { opacity: .6; cursor: default; }
+body[data-page] .cm-area-head .btn-xs.is-ok,
+body[data-page] .cm-area-head .btn-xs.is-ok:hover {
+  color: #0f5f5b; border-color: #0f5f5b; background: #f1f8f7;
+}
+.cm-modal-fields input, .cm-modal-fields select, .cm-modal-fields textarea {
+  width: 100%; box-sizing: border-box; font: inherit; font-size: 13px;
+  padding: 8px 10px; border: 1px solid var(--line-strong); border-radius: 9px;
+  background: #fff; color: var(--ink);
+}
+.cm-modal-fields textarea { min-height: 110px; resize: vertical; line-height: 1.6; }
+.cm-modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+.cm-modal-actions .btn-xs { margin-right: 0; }
+/* AI 预览里模型画的几何图 */
+.cm-pv-fig { margin: 8px 0; text-align: center; }
+.cm-pv-fig svg { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; overflow: visible; }
+
+/* 手机：字段改单列（两列时标题框只剩十来个字，看不清），
+   「取消 / 保存修改」贴在弹窗底部，不用滚到底才点得到 */
+@media (max-width: 560px) {
+  .cm-modal { padding: 12px; }
+  .cm-modal-box { padding: 18px 16px; }
+  .cm-modal-fields { grid-template-columns: 1fr; }
+  .cm-modal-actions {
+    position: sticky; bottom: 0;
+    margin-top: 12px; padding: 10px 0 2px;
+    background: #fff; z-index: 2;
+    box-shadow: 0 -8px 12px -8px rgba(18, 32, 48, .18);
+  }
+}

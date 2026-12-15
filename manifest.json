@@ -1,0 +1,23 @@
+{
+  "name": "林嘉潼大帝 · 数学资源站",
+  "short_name": "数学资源站",
+  "description": "妙题、妙知识点、妙文档，以及一群一起秒题的子民。",
+  "lang": "zh-CN",
+  "start_url": "./index.html?sharecode=EQRZBWDA3J",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#ffffff",
+  "theme_color": "#1b3a5f",
+  "categories": ["education"],
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "妙题", "url": "./problems.html?sharecode=EQRZBWDA3J", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "好友", "url": "./friends.html?sharecode=EQRZBWDA3J", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

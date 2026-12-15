@@ -1,30 +1,40 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
+﻿<!DOCTYPE html>
+<html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>林嘉潼 · 数学题库</title>
-<meta name="description" content="林嘉潼的个人数学题库：初中、高中、大学数学原创题目与完整解析。">
+<title>林嘉潼大帝 · 数学资源站</title>
+<meta name="description" content="林嘉潼大帝的数学资源站：初中、高中、大学数学题目与完整解析，以及知识点总结。">
 <meta name="author" content="林嘉潼">
-<meta property="og:title" content="林嘉潼 · 数学题库">
-<meta property="og:description" content="初中、高中、大学数学原创题目与完整解析。">
+<meta property="og:title" content="林嘉潼大帝 · 数学资源站">
+<meta property="og:description" content="朕出的初中、高中、大学数学妙题，另有精选好题与知识点总结。">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1b3a5f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="数学资源站">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<script defer src="assets/js/pwa.js?v=202612121600"></script>
+<link rel="stylesheet" href="assets/css/style.css?v=202612121600">
+<link rel="stylesheet" href="assets/css/role-theme.css?v=202612121600">
 </head>
 <body data-page="home">
 
 <header class="site-header">
   <div class="container nav">
     <a class="brand" href="index.html">
-      <span class="brand-name">林嘉潼</span>
+      <span class="brand-name">林嘉潼大帝</span>
       <span class="brand-sub">Math Problem Archive</span>
     </a>
     <nav class="nav-links">
       <a href="index.html">首页</a>
-      <a href="junior.html">初中</a>
-      <a href="senior.html">高中</a>
-      <a href="college.html">大学</a>
+      <a href="problems.html">妙题</a>
+      <a href="notes.html">妙知识点</a>
+      <a href="papers.html">妙文档</a>
+      <a href="teaching.html">妙上课</a>
+      <span id="nav-user"></span>
       <a href="#about">关于</a>
     </nav>
   </div>
@@ -34,25 +44,36 @@
 
   <!-- Hero -->
   <section class="hero">
+    <div class="hero-wall" id="hero-wall" aria-hidden="true">
+      <div class="wall-slide is-on" data-bg="assets/img/wallpaper/w01.jpg"></div>
+      <div class="wall-slide" data-bg="assets/img/wallpaper/w02.jpg"></div>
+      <div class="wall-slide" data-bg="assets/img/wallpaper/w03.jpg"></div>
+      <div class="wall-slide" data-bg="assets/img/wallpaper/w04.jpg"></div>
+      <div class="wall-slide" data-bg="assets/img/wallpaper/w05.jpg"></div>
+      <div class="wall-slide" data-bg="assets/img/wallpaper/w06.jpg"></div>
+      <div class="wall-slide" data-bg="assets/img/wallpaper/w07.jpg"></div>
+      <div class="wall-slide" data-bg="assets/img/wallpaper/w08.jpg"></div>
+      <div class="wall-slide" data-bg="assets/img/wallpaper/w09.jpg"></div>
+      <div class="wall-slide" data-bg="assets/img/wallpaper/w10.jpg"></div>
+      <div class="wall-veil"></div>
+    </div>
     <div class="container hero-grid">
       <div>
         <span class="eyebrow fade-up">Personal Collection of Problems</span>
-        <h1 class="hero-name fade-up">林嘉潼
-          <small>初中 · 高中 · 大学　数学题目与解析</small>
+        <h1 class="hero-name fade-up">林嘉潼大帝
+          <small>刷题 · 知识点 · 文档　朕出的数学题与整理</small>
         </h1>
         <p class="hero-lead fade-up">
-          这里收录我自己编写与整理的数学题目，从初中的代数变形与平面几何，
-          到高中的数列、导数与解析几何，再到大学的分析与代数。
-          每道题都附有完整的思路与解析，欢迎自取练习，也欢迎交流指正。
+          这里收录朕出的妙题，包括初中数学、高中数学和大学数学等。<br>除此之外还有一些不是我出的、但非常靓丽的题目，以及知识点总结等。
         </p>
         <div class="hero-actions fade-up">
-          <a class="btn btn-primary" href="#cats">浏览题库</a>
-          <a class="btn btn-ghost" href="javascript:void(0)" id="random-jump">随机抽一题</a>
+          <a class="btn btn-primary" href="#modules">浏览题库</a>
+          <a class="btn btn-ghost" href="javascript:void(0)" id="random-jump">随机秒一题</a>
         </div>
         <div class="hero-stats fade-up">
-          <div><span class="stat-num" id="stat-total">—</span><span class="stat-label">题目总数</span></div>
-          <div><span class="stat-num">3</span><span class="stat-label">分类层次</span></div>
-          <div><span class="stat-num">2026</span><span class="stat-label">持续更新中</span></div>
+          <div><span class="stat-num" id="stat-total">—</span><span class="stat-label">道题目</span></div>
+          <div><span class="stat-num" id="stat-notes">—</span><span class="stat-label">章知识点</span></div>
+          <div><span class="stat-num" id="stat-papers">—</span><span class="stat-label">份文档</span></div>
         </div>
       </div>
       <aside class="daily fade-up" id="daily">
@@ -62,54 +83,89 @@
         <h3 class="daily-title">加载中…</h3>
       </aside>
     </div>
+    <div class="wall-dots" id="wall-dots"></div>
   </section>
 
   <!-- 分类 -->
-  <section class="section" id="cats">
+  <section class="section" id="modules">
     <div class="container">
       <div class="section-head">
         <div>
-          <span class="eyebrow">Levels</span>
-          <h2 class="section-title">按层次浏览</h2>
+          <span class="eyebrow">Modules</span>
+          <h2 class="section-title">四个模块</h2>
         </div>
-        <p class="section-sub">三个层次，同一套"讲清楚为什么"的标准</p>
+        <p class="section-sub">妙题、妙知识点、妙文档，各走一路，互相能跳</p>
       </div>
-      <div class="cat-grid" id="cat-grid"></div>
+      <div class="cat-grid" id="module-grid"></div>
     </div>
   </section>
 
-  <!-- 最新添加 -->
+  <!-- 最新添加或修改 -->
   <section class="section section-soft" id="latest">
     <div class="container">
       <div class="section-head">
         <div>
-          <span class="eyebrow">Recently Added</span>
-          <h2 class="section-title">最新添加</h2>
+          <span class="eyebrow">Recently Added / Updated</span>
+          <h2 class="section-title">最新添加或修改</h2>
         </div>
       </div>
       <div class="latest-list" id="latest-list"></div>
     </div>
   </section>
 
-  <!-- 关于 -->
+  <!-- 最近留言 -->
+  <section class="section" id="recent-cmt-sec">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Recent Comments</span>
+          <h2 class="section-title">最近留言</h2>
+          <p class="section-sub">子民们在妙题、妙知识点、妙文档下的最新讨论</p>
+        </div>
+      </div>
+      <div class="recent-cmt" id="recent-cmt"><div class="cmt-empty">加载中…</div></div>
+    </div>
+  </section>
+
+  <!-- 关于 / 名片 -->
   <section class="section" id="about">
     <div class="container about-grid">
-      <div>
-        <span class="eyebrow">About</span>
-        <h2 class="section-title" style="margin-top:12px">关于这本题册</h2>
-      </div>
+
+      <aside class="about-card fade-up">
+        <div class="avatar">
+          <span class="avatar-fallback">林</span>
+          <img src="assets/avatar.jpg" alt="林嘉潼" onerror="this.onerror=null;this.src='assets/avatar.svg'">
+        </div>
+        <h2 class="about-name">林嘉潼</h2>
+        <div class="about-role">大帝 · 数学题目整理者</div>
+        <p class="about-slogan">把每道题讲清楚，而不只是给出一个答案。</p>
+        <div class="contact-list">
+          <div class="contact-row">
+            <span class="contact-k">WeChat</span>
+            <span class="contact-v" id="contact-wechat">2351142424</span>
+          </div>
+          <div class="contact-row">
+            <span class="contact-k">Mail</span>
+            <a class="contact-v" id="contact-mail" href="mailto:wd31617ljt@mail.ustc.edu.cn">wd31617ljt@mail.ustc.edu.cn</a>
+          </div>
+        </div>
+        <p class="about-cta">题目有疑问、发现笔误，都欢迎随时找我。</p>
+      </aside>
+
       <div class="about-text">
+        <span class="eyebrow">About</span>
+        <h2 class="section-title" style="margin:12px 0 22px">关于这个网站</h2>
         <p>
-          我是林嘉潼。这个网站是我自己的数学题库，用来存放平时编写、整理和改编的题目。
-          题目按初中、高中、大学三个层次归类，每道题都标注了难度与知识点，
-          并给出可以直接"读懂思路而不只是核对答案"的解析。
+          我是林嘉潼，网名「大帝」。这个网站是我自己的数学资源站，
+          用来存放平时编写、整理和改编的题目。题目按初中、高中、大学三个层次归类，
+          每道题都标注了难度与知识点，并给出可以直接"读懂思路而不只是核对答案"的解析。
         </p>
         <p>
           题目的选材偏向"想通了就很简单，想不通就寸步难行"的类型：
           初中偏代数变形与几何直观，高中偏方法与模型，大学偏概念与计算的细节。
         </p>
         <ul class="fact-list">
-          <li><span class="k">内容</span><span>初中 · 高中 · 大学数学</span></li>
+          <li><span class="k">内容</span><span>刷题 · 知识点 · 文档 · 上课 四个模块</span></li>
           <li><span class="k">形式</span><span>题干 + 答案 + 完整解析</span></li>
           <li><span class="k">更新</span><span>不定期新增，标注收录日期</span></li>
           <li><span class="k">使用</span><span>欢迎自取练习，转载注明出处</span></li>
@@ -125,29 +181,42 @@
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <span>© <span id="year">2026</span> 林嘉潼 · 数学题库</span>
+    <span>© <span id="year">2026</span> 林嘉潼大帝 · 数学资源站</span>
     <span class="footer-dots">
-      <a href="junior.html">初中题</a>
-      <a href="senior.html">高中题</a>
-      <a href="college.html">大学题</a>
+      <a href="problems.html">妙题</a>
+      <a href="notes.html">妙知识点</a>
+      <a href="papers.html">妙文档</a>
+      <a href="teaching.html">妙上课</a>
     </span>
   </div>
 </footer>
 
-<script src="assets/js/problems.js"></script>
-<script src="assets/js/app.js"></script>
+<script src="assets/js/problems.js?v=202612121600"></script>
+<script src="assets/js/notes.js?v=202612121600"></script>
+<script src="assets/js/papers.js?v=202612121600"></script>
+<script src="assets/js/teaching.js?v=202612121600"></script>
+<script src="assets/js/app.js?v=202612121600"></script>
 <script>
   document.addEventListener('DOMContentLoaded', function () {
     var y = document.getElementById('year');
     if (y) y.textContent = new Date().getFullYear();
-    var rnd = document.getElementById('random-jump');
-    if (rnd && typeof PROBLEMS !== 'undefined' && PROBLEMS.length) {
-      rnd.addEventListener('click', function () {
-        var p = PROBLEMS[Math.floor(Math.random() * PROBLEMS.length)];
-        location.href = p.level + '.html#' + p.id;
-      });
-    }
   });
 </script>
-</body>
-</html>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/auth.js?v=202612121600"></script>
+<script src="assets/js/content.js?v=202612121600"></script>
+<script src="assets/js/comments.js?v=202612121600"></script>
+<script src="assets/js/nav.js?v=202612121600"></script>
+<script>
+(function(){
+  function boot(){
+    if (!window.COMMENTS) return;
+    window.COMMENTS.renderRecent(document.getElementById('recent-cmt'), 6);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+</body></html>

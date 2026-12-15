@@ -1,0 +1,104 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>妙文档 · 林嘉潼大帝数学资源站</title>
+<meta name="description" content="完整数学资料的题目版与答案版 PDF，可在线阅读或下载。">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1b3a5f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="数学资源站">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<script defer src="assets/js/pwa.js?v=202612121600"></script>
+<link rel="stylesheet" href="assets/css/style.css?v=202612121600">
+<link rel="stylesheet" href="assets/css/role-theme.css?v=202612121600">
+</head>
+<body data-page="papers">
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html">
+      <span class="brand-name">林嘉潼大帝</span>
+      <span class="brand-sub">Math Problem Archive</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">首页</a>
+      <a href="problems.html">妙题</a>
+      <a href="notes.html">妙知识点</a>
+      <a href="papers.html">妙文档</a>
+      <a href="teaching.html">妙上课</a>
+      <span id="nav-user"></span>
+      <a href="index.html#about">关于</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-head has-wall">
+    <div class="page-wall" id="papers-wall" aria-hidden="true">
+      <div class="wall-slide is-on" data-bg="assets/img/wallpaper/papers/p01.jpg"></div>
+      <div class="wall-slide" data-bg="assets/img/wallpaper/papers/p02.jpg"></div>
+      <div class="wall-slide" data-bg="assets/img/wallpaper/papers/p03.jpg"></div>
+      <div class="wall-slide" data-bg="assets/img/wallpaper/papers/p04.jpg"></div>
+      <div class="wall-slide" data-bg="assets/img/wallpaper/papers/p05.jpg"></div>
+      <div class="wall-slide" data-bg="assets/img/wallpaper/papers/p06.jpg"></div>
+      <div class="wall-slide" data-bg="assets/img/wallpaper/papers/p07.jpg"></div>
+      <div class="wall-slide" data-bg="assets/img/wallpaper/papers/p08.jpg"></div>
+      <div class="wall-veil page-veil"></div>
+    </div>
+    <div class="container">
+      <span class="eyebrow">Module Ⅲ · Documents</span>
+      <h1 class="page-title">妙文档</h1>
+      <p class="page-desc">完整的 PDF 资料：题目版用来做，答案版用来对。点击「阅读」在浏览器里直接看，点「下载」存到本地。</p>
+    </div>
+    <div class="wall-dots" id="papers-dots"></div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="paper-toolbar">
+        <div class="paper-tabs" id="paper-tabs" role="tablist" aria-label="按学段切换"></div>
+        <p class="paper-tabs-note" id="paper-tabs-note"></p>
+      </div>
+      <div class="list-meta" id="paper-meta">
+        <span>共 <span id="paper-count">0</span> 份</span>
+        <span class="meta-tools">
+          <span class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16" y1="16" x2="21" y2="21"></line></svg>
+            <input id="paper-search" type="search" placeholder="搜索文档、科目、命题人…" autocomplete="off">
+          </span>
+        </span>
+      </div>
+      <div class="paper-list" id="paper-list"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>© <span id="year">2026</span> 林嘉潼大帝 · 数学资源站</span>
+    <span class="footer-dots">
+      <a href="problems.html">妙题</a>
+      <a href="notes.html">妙知识点</a>
+      <a href="papers.html">妙文档</a>
+      <a href="teaching.html">妙上课</a>
+    </span>
+  </div>
+</footer>
+
+<script src="assets/js/problems.js?v=202612121600"></script>
+<script src="assets/js/notes.js?v=202612121600"></script>
+<script src="assets/js/papers.js?v=202612121600"></script>
+<script src="assets/js/app.js?v=202612121600"></script>
+<script>var y=document.getElementById('year');if(y)y.textContent=new Date().getFullYear();</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/auth.js?v=202612121600"></script>
+<script src="assets/js/content.js?v=202612121600"></script>
+<script src="assets/js/comments.js?v=202612121600"></script>
+<script src="assets/js/nav.js?v=202612121600"></script>
+</body>
+</html>

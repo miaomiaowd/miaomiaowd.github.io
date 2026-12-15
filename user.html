@@ -1,0 +1,303 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>子民主页 · 林嘉潼大帝数学资源站</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1b3a5f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="数学资源站">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<script defer src="assets/js/pwa.js?v=202612121600"></script>
+<link rel="stylesheet" href="assets/css/style.css?v=202612121600">
+<style>
+  .up-wrap { padding: 40px 0 80px; }
+  .up-grid { display: grid; grid-template-columns: 320px 1fr; gap: 26px; align-items: start; }
+  @media (max-width: 900px) { .up-grid { grid-template-columns: 1fr; } }
+
+  .up-card { padding: 30px 28px; text-align: center; }
+  .up-avatar {
+    width: 112px; height: 112px; border-radius: 50%; margin: 0 auto 16px;
+    background: var(--bg-soft); border: 1px solid var(--line);
+    background-size: cover; background-position: center;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--serif); font-size: 40px; color: var(--navy);
+  }
+  .up-name { font-family: var(--serif); font-size: 23px; margin: 0 0 6px; color: var(--ink); }
+  .up-state { font-size: 12.5px; color: var(--ink-3); margin: 0 0 18px; }
+  .up-facts { border-top: 1px solid var(--line); padding-top: 14px; text-align: left; }
+  .up-fact { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; padding: 7px 0; }
+  .up-fact span:first-child { color: var(--ink-3); }
+  .up-actions { display: flex; flex-direction: column; gap: 9px; margin-top: 20px; }
+  .up-actions .btn, .up-actions button { width: 100%; justify-content: center; text-align: center; }
+  .up-tip { font-size: 12.5px; color: var(--ink-3); margin: 10px 0 0; line-height: 1.7; }
+
+  .up-block { padding: 24px 26px; margin-bottom: 20px; }
+  .up-block h2 { font-size: 17px; margin: 0 0 14px; display: flex; justify-content: space-between; align-items: baseline; }
+  .up-block h2 em { font-style: normal; font-size: 12px; color: var(--ink-3); font-weight: 400; }
+  .up-cmt { display: flex; gap: 11px; padding: 12px 0; border-bottom: 1px dashed var(--line); }
+  .up-cmt:last-child { border-bottom: none; }
+  .up-cmt-main { min-width: 0; flex: 1; }
+  .up-cmt-meta { font-size: 12px; color: var(--ink-3); margin-bottom: 3px; }
+  .up-cmt-meta a { color: var(--navy); }
+  .up-cmt-body { font-size: 14px; color: var(--ink); line-height: 1.7; word-break: break-word; }
+  .up-empty { font-size: 13px; color: var(--ink-3); padding: 6px 0; }
+  .up-back { display: inline-block; font-size: 13px; color: var(--ink-3); margin-bottom: 16px; }
+</style>
+<link rel="stylesheet" href="assets/css/role-theme.css?v=202612121600">
+</head>
+<body data-page="user">
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html">
+      <span class="brand-name">林嘉潼大帝</span>
+      <span class="brand-sub">Math Problem Archive</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">首页</a>
+      <a href="problems.html">妙题</a>
+      <a href="notes.html">妙知识点</a>
+      <a href="papers.html">妙文档</a>
+      <a href="friends.html">好友</a>
+      <a href="index.html#about">关于</a>
+      <span id="nav-user"></span>
+    </nav>
+  </div>
+</header>
+
+<main class="up-wrap">
+  <div class="container">
+    <a class="up-back" href="index.html">← 回首页</a>
+    <div class="up-grid">
+      <section class="card-soft up-card">
+        <div class="up-avatar" id="avatar">…</div>
+        <h1 class="up-name" id="name">加载中…</h1>
+        <p class="up-state" id="state">—</p>
+        <div class="up-facts">
+          <div class="up-fact"><span>身份</span><span id="f-role">—</span></div>
+          <div class="up-fact"><span>学校</span><span id="f-school">—</span></div>
+          <div class="up-fact"><span>加入时间</span><span id="f-joined">—</span></div>
+          <div class="up-fact"><span>在线状态</span><span id="f-online">—</span></div>
+        </div>
+        <div class="up-actions" id="actions"></div>
+        <p class="up-tip">这里只展示公开信息，真实姓名仅大帝可见。</p>
+      </section>
+
+      <div>
+        <section class="card-soft up-block">
+          <h2>TA 的公开留言 <em id="cmt-count"></em></h2>
+          <div id="cmt-list"><div class="up-empty">加载中…</div></div>
+        </section>
+        <section class="card-soft up-block">
+          <h2>关于隐私</h2>
+          <p class="up-empty" style="line-height:1.9;margin:0">
+            这个页面只展示用户名、头像、学校、身份和在线状态。真实姓名只有大帝能看，
+            任何子民都读不到。留言对全站已登录的同学可见，发之前想清楚。
+          </p>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>© <span id="year">2026</span> 林嘉潼大帝 · 数学资源站</span>
+    <span class="footer-dots"><a href="index.html">回到首页</a></span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/auth.js?v=202612121600"></script>
+<script src="assets/js/content.js?v=202612121600"></script>
+<script src="assets/js/nav.js?v=202612121600"></script>
+<script>
+(function () {
+  var db = DADI.db();
+  var me = null, target = null, card = null, relation = null;
+
+  function el(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function fmtDate(t) {
+    if (!t) return '—';
+    var d = new Date(t);
+    return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+  }
+  function fmtTime(t) {
+    var d = new Date(t), n = new Date();
+    var p = function (x) { return x < 10 ? '0' + x : x; };
+    if (d.toDateString() === n.toDateString()) return '今天 ' + p(d.getHours()) + ':' + p(d.getMinutes());
+    return (d.getMonth() + 1) + '月' + d.getDate() + '日 ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+  function isOnline(t) {
+    if (!t) return false;
+    return Date.now() - new Date(t).getTime() < 5 * 60 * 1000;
+  }
+
+  var TYPE_LABEL = { problem: '妙题', note: '妙知识点', paper: '妙文档' };
+  function targetHref(type, id) {
+    if (type === 'problem') return 'problems.html#' + id;
+    if (type === 'note') return 'notes.html#note-' + id;
+    if (type === 'paper') return 'papers.html#' + id;
+    return '#';
+  }
+
+  function paint() {
+    var name = card.username || '匿名子民';
+    el('name').textContent = name;
+
+    var av = el('avatar');
+    if (card.avatar_url) {
+      av.style.backgroundImage = 'url("' + card.avatar_url + '")';
+      av.textContent = '';
+    } else {
+      av.style.backgroundImage = '';
+      av.textContent = name.slice(0, 1).toUpperCase();
+    }
+
+    var on = isOnline(card.last_seen);
+    el('state').innerHTML = '<span class="online-dot' + (on ? '' : ' off') + '"></span>' +
+      (on ? '此刻在线' : (card.last_seen ? '最后在线 ' + fmtTime(card.last_seen) : '还没有上线过'));
+
+    el('f-role').textContent = card.role === 'admin' ? '大帝' : card.role === 'niumo' ? '牛魔大帝' : '子民';
+    el('f-school').textContent = card.school || '—';
+    el('f-joined').textContent = fmtDate(card.created_at);
+    el('f-online').innerHTML = '<span class="online-dot' + (on ? '' : ' off') + '"></span>' + (on ? '在线' : '离线');
+
+    var act = el('actions');
+    if (!me || !me.signedIn) {
+      act.innerHTML = '<a class="btn btn-primary" href="login.html?next=' +
+        encodeURIComponent('user.html?u=' + encodeURIComponent(target)) + '">登录后加好友</a>';
+    } else if (me.uid === target) {
+      act.innerHTML = '<a class="btn btn-ghost" href="account.html">这是我的主页，去编辑资料</a>';
+    } else if (relation === 'accepted') {
+      act.innerHTML = '<a class="btn btn-primary" href="friends.html?u=' + encodeURIComponent(target) + '">发消息</a>' +
+        '<button class="btn btn-ghost" type="button" id="btn-unfriend">解除好友</button>';
+    } else if (relation === 'pending-out') {
+      act.innerHTML = '<button class="btn btn-ghost" type="button" disabled>好友申请已发出，等对方同意</button>' +
+        '<a class="btn btn-ghost" href="friends.html">去好友页看看</a>';
+    } else if (relation === 'pending-in') {
+      act.innerHTML = '<button class="btn btn-primary" type="button" id="btn-accept">TA 想加你为好友，点此同意</button>';
+    } else {
+      act.innerHTML = '<button class="btn btn-primary" type="button" id="btn-add">加为好友</button>' +
+        '<span class="up-tip">成为好友后才能聊天</span>';
+    }
+
+    var b1 = el('btn-add'), b2 = el('btn-accept'), b3 = el('btn-unfriend');
+    if (b1) b1.addEventListener('click', function () { friendAction('add'); });
+    if (b2) b2.addEventListener('click', function () { friendAction('accept'); });
+    if (b3) b3.addEventListener('click', function () {
+      if (!confirm('确定解除好友关系？聊天记录也会一起清空。')) return;
+      friendAction('remove');
+    });
+  }
+
+  async function friendAction(kind) {
+    var r;
+    if (kind === 'accept') {
+      r = await db.rpc('accept_friend', { p_id: relation_id });
+    } else if (kind === 'remove') {
+      r = await db.rpc('remove_friend', { p_user: target });
+    } else {
+      r = await db.rpc('request_friend', { p_user: target });
+    }
+    if (r.error) {
+      alert('操作失败：' + r.error.message + '\n如果提示找不到函数，请先执行社交功能 SQL。');
+      return;
+    }
+    var res = r.data || {};
+    if (!res.ok) { alert(res.msg || '操作未完成'); return; }
+    await refreshRelation();
+    paint();
+  }
+
+  var relation_id = null;
+
+  async function refreshRelation() {
+    relation = null; relation_id = null;
+    if (!me || !me.signedIn || me.uid === target) return;
+    var r = await db.from('friendships').select('id, requester, addressee, status')
+      .or('and(requester.eq.' + me.uid + ',addressee.eq.' + target + '),and(requester.eq.' + target + ',addressee.eq.' + me.uid + ')')
+      .limit(1);
+    if (r.error) return;
+    var f = (r.data || [])[0];
+    if (!f) return;
+    relation_id = f.id;
+    if (f.status === 'accepted') relation = 'accepted';
+    else relation = f.requester === me.uid ? 'pending-out' : 'pending-in';
+  }
+
+  async function loadComments() {
+    var r = await db.from('comments')
+      .select('id, body, target_type, target_id, created_at')
+      .eq('owner_id', target)
+      .order('created_at', { ascending: false })
+      .limit(8);
+    if (r.error) {
+      el('cmt-list').innerHTML = '<div class="up-empty">读取失败：' + esc(r.error.message) + '</div>';
+      return;
+    }
+    var rows = r.data || [];
+    el('cmt-count').textContent = rows.length ? '最近 ' + rows.length + ' 条' : '';
+    el('cmt-list').innerHTML = rows.length ? rows.map(function (c) {
+      var label = TYPE_LABEL[c.target_type] || c.target_type;
+      return '<div class="up-cmt"><div class="up-cmt-main">' +
+          '<div class="up-cmt-meta">在 <a href="' + targetHref(c.target_type, c.target_id) + '">' +
+            esc(label) + ' · ' + esc(c.target_id) + '</a> 留言 · ' + fmtTime(c.created_at) + '</div>' +
+          '<div class="up-cmt-body">' + esc(c.body).replace(/\n/g, '<br>') + '</div>' +
+        '</div></div>';
+    }).join('') : '<div class="up-empty">还没有公开留言。</div>';
+  }
+
+  (async function () {
+    me = await DADI.requireActive();
+    if (!me) return;
+    DADI.paintNav(me);
+
+    var q = new URLSearchParams(location.search);
+    target = q.get('u') || '';
+    if (!target) {
+      el('name').textContent = '没找到这个人';
+      el('state').textContent = '链接里缺少用户标识。';
+      el('actions').innerHTML = '<a class="btn btn-ghost" href="index.html">回首页</a>';
+      return;
+    }
+    if (target === me.uid) { location.replace('account.html'); return; }
+
+    var r = await db.from('profile_cards')
+      .select('owner_id, username, school, role, avatar_url, created_at, last_seen')
+      .eq('owner_id', target).maybeSingle();
+    if (r.error) {
+      el('name').textContent = '暂时看不到';
+      el('state').textContent = '数据库还没升级，请先执行社交功能 SQL（profile_cards 视图）。';
+      el('actions').innerHTML = '';
+      return;
+    }
+    card = r.data;
+    if (!card) {
+      el('name').textContent = '没找到这个人';
+      el('state').textContent = '对方可能还没通过审核，或者账号已注销。';
+      el('actions').innerHTML = '<a class="btn btn-ghost" href="index.html">回首页</a>';
+      return;
+    }
+
+    await refreshRelation();
+    paint();
+    loadComments();
+    setInterval(function () {
+      /* 在线状态每分钟刷新一次 */
+      db.from('profile_cards').select('last_seen').eq('owner_id', target).maybeSingle()
+        .then(function (x) { if (x.data) { card.last_seen = x.data.last_seen; paint(); } });
+    }, 60000);
+  })();
+})();
+</script>
+</body>
+</html>

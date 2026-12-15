@@ -1,0 +1,149 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>妙题 · 林嘉潼大帝数学资源站</title>
+<meta name="description" content="按科目拆散的数学题目，支持知识点筛选与关键词搜索，每题带完整解析。">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1b3a5f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="数学资源站">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<script defer src="assets/js/pwa.js?v=202612121600"></script>
+<link rel="stylesheet" href="assets/css/style.css?v=202612121600">
+<link rel="stylesheet" href="assets/css/role-theme.css?v=202612121600">
+</head>
+<body data-page="problems">
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html">
+      <span class="brand-name">林嘉潼大帝</span>
+      <span class="brand-sub">Math Problem Archive</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">首页</a>
+      <a href="problems.html">妙题</a>
+      <a href="notes.html">妙知识点</a>
+      <a href="papers.html">妙文档</a>
+      <a href="teaching.html">妙上课</a>
+      <a href="index.html#about">关于</a>
+      <span id="nav-user"></span>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-head has-wall">
+    <div class="page-wall" id="problems-wall" aria-hidden="true">
+      <div class="wall-slide is-on" data-bg="assets/img/wallpaper/problems/q01.jpg"></div>
+      <div class="wall-slide" data-bg="assets/img/wallpaper/problems/q02.jpg"></div>
+      <div class="wall-slide" data-bg="assets/img/wallpaper/problems/q03.jpg"></div>
+      <div class="wall-slide" data-bg="assets/img/wallpaper/problems/q04.jpg"></div>
+      <div class="wall-slide" data-bg="assets/img/wallpaper/problems/q05.jpg"></div>
+      <div class="wall-slide" data-bg="assets/img/wallpaper/problems/q06.jpg"></div>
+      <div class="wall-slide" data-bg="assets/img/wallpaper/problems/q07.jpg"></div>
+      <div class="wall-slide" data-bg="assets/img/wallpaper/problems/q08.jpg"></div>
+      <div class="wall-slide" data-bg="assets/img/wallpaper/problems/q09.jpg"></div>
+      <div class="wall-slide" data-bg="assets/img/wallpaper/problems/q10.jpg"></div>
+      <div class="wall-slide" data-bg="assets/img/wallpaper/problems/q11.jpg"></div>
+      <div class="wall-slide" data-bg="assets/img/wallpaper/problems/q12.jpg"></div>
+      <div class="wall-slide" data-bg="assets/img/wallpaper/problems/q13.jpg"></div>
+      <div class="wall-slide" data-bg="assets/img/wallpaper/problems/q14.jpg"></div>
+      <div class="wall-veil page-veil"></div>
+    </div>
+    <div class="container">
+      <span class="eyebrow">Module Ⅰ · Practice</span>
+      <h1 class="page-title">妙题</h1>
+      <p class="page-desc">全套题目按知识点拆开，可筛选、可搜索；每题附答案与完整解析，解析里的公式与推导都尽量写到"看得懂为什么"。</p>
+    </div>
+    <div class="wall-dots" id="problems-dots"></div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="chips" id="chips"></div>
+      <div class="chips chips-sec" id="chips-sec" hidden></div>
+
+      <div class="list-meta" id="list-meta">
+        <span>共 <span id="count">0</span> 题</span>
+        <span class="meta-tools">
+          <span class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16" y1="16" x2="21" y2="21"></line></svg>
+            <input id="search-input" type="search" placeholder="搜索题目、知识点…" autocomplete="off">
+          </span>
+          <span class="sort-tools" id="prob-sort" role="group" aria-label="题目排序">
+            <button class="sortbtn" type="button" data-sort="diff-desc" aria-pressed="false" title="按难度从高到低排列，再点一次取消">难度 ↓</button>
+            <button class="sortbtn" type="button" data-sort="diff-asc" aria-pressed="false" title="按难度从低到高排列，再点一次取消">难度 ↑</button>
+            <button class="sortbtn" type="button" data-sort="shuffle" aria-pressed="false" title="随机打乱顺序，再点一次重新洗牌">随机打乱</button>
+          </span>
+          <button class="linkish" id="random-pick" type="button">随机抽一题</button>
+          <button class="linkish" id="expand-all" type="button">全部展开</button>
+          <button class="linkish bulk-toggle" id="bulk-toggle" type="button" aria-pressed="false" hidden>批量管理</button>
+        </span>
+      </div>
+
+      <div class="list-tip" id="diff-tip" hidden>
+        <span>大帝权限：点题目右上角的难度圆点，就能把难度改成 <b>1–5</b>；点第几个就是几星。</span>
+        <button class="linkish" id="diff-tip-close" type="button">知道了</button>
+      </div>
+
+      <div class="prob-list" id="prob-list"></div>
+      <div class="pager" id="prob-pager" hidden></div>
+      <div class="empty" id="empty-hint" hidden>没有匹配的题目，换个关键词试试。</div>
+
+      <!-- 批量管理条：只有大帝打开「批量管理」后才出现，固定在视口底部 -->
+      <div class="bulk-bar" id="bulk-bar" hidden>
+        <span class="bulk-count" id="bulk-count">点题目卡片即可选中</span>
+        <span class="bulk-ops">
+          <button class="bulk-btn" id="bulk-page" type="button">全选本页</button>
+          <button class="bulk-btn" id="bulk-clear" type="button">清空</button>
+          <button class="bulk-btn is-go" id="bulk-demote" type="button" disabled>贬谪到…</button>
+          <button class="bulk-btn is-exit" id="bulk-exit" type="button">退出</button>
+        </span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>© <span id="year">2026</span> 林嘉潼大帝 · 数学资源站</span>
+    <span class="footer-dots">
+      <a href="problems.html">妙题</a>
+      <a href="notes.html">妙知识点</a>
+      <a href="papers.html">妙文档</a>
+      <a href="teaching.html">妙上课</a>
+    </span>
+  </div>
+</footer>
+
+<script src="assets/js/problems.js?v=202612121600"></script>
+<script src="assets/js/notes.js?v=202612121600"></script>
+<script src="assets/js/papers.js?v=202612121600"></script>
+<script src="assets/js/app.js?v=202612121600"></script>
+<script>var y=document.getElementById('year');if(y)y.textContent=new Date().getFullYear();</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/auth.js?v=202612121600"></script>
+<script src="assets/js/content.js?v=202612121600"></script>
+<script src="assets/js/comments.js?v=202612121600"></script>
+<script>
+(function () {
+  DADI.requireActive().then(function (me) {
+    if (!me) return;
+    /* 身份给 app.js 用：只有大帝才开放「点圆点改难度」 */
+    window.__DADI_ME = me;
+    try { document.dispatchEvent(new CustomEvent('dadi:me', { detail: me })); } catch (e) {}
+    DADI.paintNav(me);
+    DADI.logVisit("view_page", location.pathname.split("/").pop());
+  });
+})();
+</script>
+<script src="assets/js/nav.js?v=202612121600"></script>
+</body>
+</html>

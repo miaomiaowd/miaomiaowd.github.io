@@ -1,0 +1,154 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>牛魔端 · 林嘉潼大帝数学资源站</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1b3a5f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="数学资源站">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<script defer src="assets/js/pwa.js?v=202612121600"></script>
+<link rel="stylesheet" href="assets/css/style.css?v=202612121600">
+<link rel="stylesheet" href="assets/css/niumo.css?v=202612121600">
+<link rel="stylesheet" href="assets/css/role-theme.css?v=202612121600">
+<link rel="stylesheet" href="assets/css/modal.css?v=202612121600">
+<style>
+  /* 「我的作品」表格（与 niumo-publish.html、admin.html 的同款样式） */
+  table.adm { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  table.adm th { text-align: left; font-weight: 500; font-size: 11.5px; letter-spacing: .1em; color: var(--ink-3); padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  table.adm td { padding: 11px 10px; border-bottom: 1px dashed var(--line); vertical-align: middle; }
+  table.adm tr:last-child td { border-bottom: none; }
+  /* 窄屏不挤压，改成表格内部横滑，页面本身不产生横向溢出 */
+  .cm-list-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .cm-list-scroll table.adm { min-width: 420px; }
+  .cm-list-more { margin-top: 12px; text-align: center; }
+  .cm-readonly { color: var(--ink-3); font-size: 12px; }
+  /* 手机窄屏：只留「类型 / 标题 / 操作」，日期收进标题区的换行里，避免要横滑才能点到编辑 */
+  @media (max-width: 560px) {
+    .cm-list-scroll table.adm { min-width: 0; }
+    .cm-list-scroll table.adm th:nth-child(3),
+    .cm-list-scroll table.adm td:nth-child(3) { display: none; }
+    .cm-list-scroll table.adm th:nth-child(1),
+    .cm-list-scroll table.adm td:nth-child(1) { white-space: nowrap; padding-right: 9px; width: 1%; }
+    .cm-list-scroll table.adm th:nth-child(2),
+    .cm-list-scroll table.adm td:nth-child(2) { padding-left: 4px; }
+    .cm-list-scroll table.adm th:nth-child(4),
+    .cm-list-scroll table.adm td:nth-child(4) { white-space: nowrap; text-align: right; padding-left: 4px; width: 1%; }
+  }
+  .cm-status { font-size: 12.5px; min-height: 20px; margin: 0 0 8px; }
+</style>
+</head>
+<body data-page="niumo">
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html">
+      <span class="brand-name">林嘉潼大帝</span>
+      <span class="brand-sub">Math Problem Archive</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">首页</a>
+      <a href="problems.html">妙题</a>
+      <a href="notes.html">妙知识点</a>
+      <a href="papers.html">妙文档</a>
+      <a href="niumo.html" class="is-active">牛魔端</a>
+      <span id="nav-user"></span>
+    </nav>
+  </div>
+</header>
+
+<main class="adm-wrap">
+  <div class="container">
+    <div class="adm-head">
+      <div>
+        <span class="eyebrow">Niumo</span>
+        <h1 class="adm-title">牛魔端</h1>
+        <p class="adm-sub">选类型、填标题、上传文件，发给大帝批阅；也可以走「直接发布」。</p>
+      </div>
+      <a class="btn-xs primary" href="niumo-publish.html" style="text-decoration:none;padding:8px 14px">直接发布（用 Key）</a>
+    </div>
+
+    <div class="adm-block">
+      <h3>进贡给大帝 <em>上传后等大帝批奏折</em></h3>
+      <div class="tb-grid">
+        <div class="tb-card">
+          <h4>① 填表</h4>
+          <label>进贡类型</label>
+          <select id="tb-kind">
+            <option value="problem" selected>妙题</option>
+            <option value="paper">妙文档</option>
+            <option value="note">妙知识点</option>
+          </select>
+          <label>标题</label>
+          <input type="text" id="tb-title" placeholder="如：一道很妙的概率题 / 概率论期末卷 / 条件期望">
+          <label>科目</label>
+          <input type="text" id="tb-subject" placeholder="如：概率论">
+          <label>学段</label>
+          <select id="tb-level">
+            <option value="junior">初中</option>
+            <option value="senior">高中</option>
+            <option value="college" selected>大学</option>
+          </select>
+          <label>说明（可选）</label>
+          <input type="text" id="tb-note" placeholder="一句话说明这份材料">
+        </div>
+
+        <div class="tb-card">
+          <h4>② 上传材料</h4>
+          <label>原文 / 题目内容（可粘贴 LaTeX；妙题、知识点建议填）</label>
+          <textarea id="tb-text" placeholder="把题目或知识点内容粘贴到这里…"></textarea>
+          <label>文件（PDF / 截图，可多选）</label>
+          <input type="file" id="tb-files" accept="application/pdf,image/png,image/jpeg,image/webp,image/gif" multiple>
+          <p class="tb-hint">妙文档请上传 PDF；妙题/知识点可上传 PDF 或截图，也可以只贴文字。文件会存到站点存储，等大帝接纳后由 AI 整理发布。</p>
+          <div class="tb-files" id="tb-files-list"></div>
+          <button class="btn-xs primary" id="tb-submit" type="button">上传并进贡</button>
+        </div>
+      </div>
+      <p class="tb-status" id="tb-status"></p>
+    </div>
+
+    <div class="adm-block">
+      <h3>我的作品 <em id="cm-list-count"></em></h3>
+      <p class="adm-sub">你发表过的妙题、妙知识点、妙文档都在这里（含大帝已接纳的进贡）。点「编辑」就能改题干、答案、解析，可以插图，也可以重画几何图。</p>
+      <p class="cm-status" id="cm-status"></p>
+      <div id="cm-list"></div>
+    </div>
+
+    <div class="adm-block">
+      <h3>我的进贡 <em id="tb-count"></em></h3>
+      <div id="tb-list"></div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>© <span id="year">2026</span> 林嘉潼大帝 · 数学资源站</span>
+    <span class="footer-dots"><a href="index.html">回到首页</a></span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/auth.js?v=202612121600"></script>
+<script src="assets/js/tribute.js?v=202612121600"></script>
+<script src="assets/js/content-admin.js?v=202612121600"></script>
+<script>
+(function () {
+  (async function () {
+    var me = await DADI.requireNiumo();
+    if (!me) return;
+    DADI.paintNav(me);
+    TRIBUTE.init(me);
+    /* 同一个 content-admin.js，这里只用到「我的作品」列表 + 编辑弹窗，
+       页面没有 AI 配置区，init 会自动跳过那一块 */
+    if (window.DADI_CM) await DADI_CM.init();
+  })();
+})();
+</script>
+</body>
+</html>
